@@ -1,0 +1,94 @@
+======================================================================
+DATA OVERVIEW
+======================================================================
+Dataset 1 (Rural/Urban, May 2019-Jun 2020): 740 rows, 28 states, range 2019-05-31 to 2020-06-30
+Dataset 2 (Zone-level, Jan-Nov 2020): 267 rows, 27 states, range 2020-01-31 to 2020-10-31
+
+======================================================================
+SUMMARY STATISTICS - Unemployment Rate (%)
+======================================================================
+count    740.00
+mean      11.79
+std       10.72
+min        0.00
+25%        4.66
+50%        8.35
+75%       15.89
+max       76.74
+Name: UnemploymentRate, dtype: float64
+
+======================================================================
+COVID-19 IMPACT SUMMARY
+======================================================================
+Average unemployment BEFORE lockdown (pre-Mar 2020): 9.51%
+Average unemployment DURING lockdown (Mar-May 2020): 19.68%
+Average unemployment AFTER peak (Jun 2020 onward, ds1): 11.90%
+Relative increase during lockdown vs pre-COVID: 107.0%
+
+Top 10 states with the largest unemployment rate INCREASE during lockdown:
+                Pre_COVID  During_COVID  Increase_pct_points
+Region                                                      
+Puducherry           1.59         45.84                44.24
+Jharkhand           14.28         41.65                27.37
+Tamil Nadu           2.84         29.37                26.54
+Bihar               13.83         36.68                22.85
+Karnataka            3.23         17.53                14.30
+Haryana             22.94         35.37                12.44
+Andhra Pradesh       5.04         16.98                11.95
+Telangana            4.66         16.22                11.56
+Madhya Pradesh       4.74         15.56                10.82
+Odisha               3.41         13.91                10.50
+
+During lockdown (Mar-May 2020): Rural avg = 17.65%, Urban avg = 21.56%
+
+Average unemployment rate by month (seasonality, ds1):
+MonthName
+Jan     9.95
+Feb     9.96
+Mar    10.70
+Apr    23.64
+May    16.65
+Jun    10.55
+Jul     9.03
+Aug     9.64
+Sep     9.05
+Oct     9.90
+Nov     9.87
+Dec     9.50
+Name: UnemploymentRate, dtype: float64
+
+Correlation matrix (Unemployment, Labour Participation, Employed):
+                         UnemploymentRate  LabourParticipationRate  Employed
+UnemploymentRate                     1.00                     0.00     -0.22
+LabourParticipationRate              0.00                     1.00      0.01
+Employed                            -0.22                     0.01      1.00
+
+POLICY-RELEVANT INSIGHTS
+=========================
+1. COVID-19 shock: National unemployment jumped from 9.5% pre-lockdown to
+   19.7% during the Mar-May 2020 lockdown, a relative increase of
+   107%. This confirms the lockdown was the dominant driver of joblessness
+   in this period, not a gradual trend.
+
+2. Hardest-hit states: Puducherry, Jharkhand, Tamil Nadu, Bihar, Karnataka saw the sharpest increases and are
+   priority candidates for targeted relief (wage subsidies, MSME credit lines,
+   public works programs like MGNREGA expansion).
+
+3. Rural vs Urban: Rural avg during lockdown was 17.7% vs Urban 21.6%.
+   Urban areas were relatively more affected,
+   suggesting urban informal/service-sector workers
+   need the most immediate income-support attention.
+
+4. Recovery pattern: The zone-level data (through Nov 2020) shows whether the spike was
+   transient or persistent - zones that stayed elevated after mid-2020 need continued
+   structural support, while sharply-recovering zones suggest the shock was largely
+   lockdown-driven and self-correcting once mobility resumed.
+
+5. Seasonality: Even outside COVID, unemployment shows month-to-month variation
+   (see 06_seasonal_pattern.png) - useful for distinguishing a genuine crisis signal
+   from normal seasonal labour-market cycles (e.g. agricultural harvest seasons).
+
+6. Labour participation relationship: The correlation table shows how participation
+   rates move with unemployment - a falling participation rate alongside rising
+   unemployment can signal discouraged workers leaving the labour force entirely,
+   which understates the true scale of the jobs crisis.
